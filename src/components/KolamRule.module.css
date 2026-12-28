@@ -1,0 +1,6 @@
+.rule {
+  display: flex;
+  justify-content: center;
+  margin-block: var(--space-7);
+  color: var(--focus);
+}

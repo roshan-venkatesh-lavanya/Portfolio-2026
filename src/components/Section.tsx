@@ -1,5 +1,7 @@
 import { captions } from '@/content/captions';
 import { scenes, type SceneId } from '@/content/scenes';
+import { BorderBand } from './BorderBand/BorderBand';
+import { sceneBands } from './BorderBand/sceneBands';
 import { Caption } from './Caption';
 import { TextileHeader } from './TextileHeader';
 import styles from './Section.module.css';
@@ -36,6 +38,14 @@ export function Section({
   const meta = scenes.find((s) => s.id === scene);
   if (!meta) throw new Error(`Unknown scene ${scene}`);
   const headingId = `${scene}-title`;
+  const edge = sceneBands[scene];
+  const bands = edge ? (
+    <div className={edge.position === 'top' ? styles.bandsTop : styles.bandsBottom}>
+      {edge.bands.map((b, i) => (
+        <BorderBand key={i} {...b} />
+      ))}
+    </div>
+  ) : null;
   const header = (
     <div className={`${styles.header} ${headerPosition === 'after' ? styles.headerAfter : ''}`}>
       {headerSlot ?? <TextileHeader scene={scene} />}
@@ -52,6 +62,7 @@ export function Section({
       className={`${styles.section} ${className ?? ''}`}
       style={{ '--ground': `var(--${meta.ground})` } as React.CSSProperties}
     >
+      {edge?.position === 'top' ? bands : null}
       <div className={styles.inner}>
         {headerPosition === 'before' ? header : null}
         {title ? (
@@ -62,6 +73,7 @@ export function Section({
         {children}
         {headerPosition === 'after' ? header : null}
       </div>
+      {edge?.position === 'bottom' ? bands : null}
     </section>
   );
 }

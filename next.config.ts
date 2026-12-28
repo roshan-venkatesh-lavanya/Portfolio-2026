@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   reactStrictMode: true,
   poweredByHeader: false,
+  // Keep `next dev` from writing AGENTS.md into the repo (see DECISIONS.md).
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   images: {
     formats: ['image/avif', 'image/webp'],
   },

@@ -1,0 +1,63 @@
+.motif {
+  display: block;
+  overflow: visible;
+}
+
+.motif :global(path),
+.motif :global(circle),
+.motif :global(ellipse),
+.motif :global(line),
+.motif :global(polyline),
+.motif :global(polygon),
+.motif :global(rect) {
+  vector-effect: non-scaling-stroke;
+}
+
+.motif :global(.motif-fill) {
+  stroke: none;
+  fill: currentcolor;
+  opacity: 0.18;
+}
+
+/* Draw-on: strokes start hidden and draw when the motif gets `is-drawn`. */
+.undrawn :global([pathLength]) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--dur-art) var(--ease-in-out);
+}
+
+.undrawn :global(.motif-fill) {
+  opacity: 0;
+  transition: opacity var(--dur-fade) var(--ease-out) var(--dur-art);
+}
+
+.undrawn:global(.is-drawn) :global([pathLength]),
+:global(.is-drawn) .undrawn :global([pathLength]) {
+  stroke-dashoffset: 0;
+}
+
+.undrawn:global(.is-drawn) :global(.motif-fill),
+:global(.is-drawn) .undrawn :global(.motif-fill) {
+  opacity: 0.18;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .undrawn :global([pathLength]) {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+
+  .undrawn :global(.motif-fill) {
+    opacity: 0.18;
+    transition: none;
+  }
+}
+
+/* Without JavaScript nothing would ever add is-drawn, so art renders complete. */
+:global(html:not(.js)) .undrawn :global([pathLength]) {
+  stroke-dashoffset: 0;
+}
+
+:global(html:not(.js)) .undrawn :global(.motif-fill) {
+  opacity: 0.18;
+}

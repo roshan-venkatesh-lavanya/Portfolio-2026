@@ -31,12 +31,13 @@ pnpm dev
 | `pnpm lint`                         | ESLint and Stylelint                                                  |
 | `pnpm format` / `pnpm format:check` | Prettier                                                              |
 | `pnpm typecheck`                    | TypeScript, strict                                                    |
-| `pnpm test`                         | Vitest unit tests: tokens, contrast, content integrity                |
+| `pnpm test`                         | Vitest unit tests: tokens, contrast, content, motif geometry          |
 | `pnpm test:e2e`                     | Playwright: no-JS completeness, axe, routes. Needs `pnpm build` first |
 | `pnpm lhci`                         | Lighthouse CI on the home page, a case study and the colophon         |
 | `pnpm budget`                       | Initial JavaScript and font budgets against the build                 |
 | `pnpm tokens`                       | Regenerates `src/styles/tokens.ts` from `src/styles/tokens.css`       |
 | `pnpm content:todo`                 | Regenerates `CONTENT_TODO.md` from `content/todos.ts`                 |
+| `pnpm icons`                        | Regenerates the favicon and maanga bullet from the motif geometry     |
 
 In the cloud sandbox, point Playwright and Lighthouse at the preinstalled browser:
 
@@ -67,6 +68,24 @@ All copy lives in `content/`. Scene code never holds copy.
 **Placeholders.** Write a double-brace NAME inside any string, for example `'{{SPARKS_DATES}}'`, or `<Todo id="CASE_ROLE" />` in MDX. Every NAME must exist in `content/todos.ts`, which renders it as a visible TODO-CONFIRM mark. To resolve one, replace the placeholder with the real text, delete its entry from `content/todos.ts`, and run `pnpm content:todo`. The unit tests fail if an unknown NAME is used or CONTENT_TODO.md is stale.
 
 **Résumé.** Put the PDF at `public/resume.pdf`, set `identity.resume.href` to `'/resume.pdf'`, and remove `RESUME_PDF` from the registry. The PDF must not contain a phone number.
+
+## Design system and motifs
+
+Motifs are plain path data in `src/components/Motif/*.geometry.ts`, rendered by `GeometryMotif` with the shared line rules (colour from CSS `color`, non-scaling stroke, draw-on via `pathLength`). Border bands (`src/components/BorderBand`) and the jharokha frame (`src/components/Jharokha`) are generated in code. Each scene's band is set in `sceneBands.ts`.
+
+To review the system, run `pnpm dev` and open `/design` (every motif, band, frame, button and focus state) and `/design/frames/hero` (one style frame per scene: loom, hero, about, skills, flagship, work, experience, achievements, education, lab, contact, finale). These routes 404 in production unless built with `SHOW_DESIGN=1`; Vercel previews show them.
+
+Preview geometry without a server:
+
+```bash
+node --experimental-strip-types scripts/motif-preview.ts /tmp/out.png src/components/Motif/lotus.geometry.ts
+```
+
+Screenshot every style frame at 1440×900 and 390×844 (needs a running design-enabled server):
+
+```bash
+BASE=http://localhost:3000 OUT=/tmp/frames node --experimental-strip-types scripts/style-frames.ts
+```
 
 ## Design tokens
 

@@ -23,6 +23,7 @@
 }
 
 .home {
+  color: var(--zari-gold);
   display: inline-grid;
   place-items: center;
   min-width: var(--tap-min);

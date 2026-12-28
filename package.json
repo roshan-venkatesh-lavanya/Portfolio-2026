@@ -21,7 +21,8 @@
     "lhci": "lhci autorun",
     "content:todo": "node --experimental-strip-types scripts/content-todo.ts",
     "budget": "node --experimental-strip-types scripts/budget.ts",
-    "tokens": "node --experimental-strip-types scripts/tokens.ts"
+    "tokens": "node --experimental-strip-types scripts/tokens.ts",
+    "icons": "node --experimental-strip-types scripts/icons.ts"
   },
   "dependencies": {
     "@fontsource-variable/bodoni-moda": "5.3.1",

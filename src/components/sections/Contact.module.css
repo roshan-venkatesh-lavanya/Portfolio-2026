@@ -1,6 +1,24 @@
 .pallu {
-  border-top: var(--band-md) solid var(--paithani-orange);
   padding-bottom: var(--space-6);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-7);
+  align-items: end;
+}
+
+/* The Yazhi guards the pallu: beside the contact block on wide screens. */
+.guardian {
+  justify-self: center;
+  inline-size: min(220px, 60vw);
+  color: var(--zari-gold);
+}
+
+@media (width >= 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 760px) 240px;
+  }
 }
 
 .block {

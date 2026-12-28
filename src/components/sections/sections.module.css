@@ -103,7 +103,24 @@
   gap: var(--space-2);
   max-width: var(--measure);
   margin: 0;
-  padding-left: 1.25em;
+  padding-left: 1.6em;
+  list-style: none;
+}
+
+/* Maanga bullets: the motif as a mask, so it follows the scene's accent. */
+.bullets > li {
+  position: relative;
+}
+
+.bullets > li::before {
+  position: absolute;
+  top: 0.3em;
+  left: -1.5em;
+  inline-size: 0.75em;
+  block-size: 1em;
+  content: '';
+  background: var(--focus);
+  mask: url('/motifs/maanga-bullet.svg') center / contain no-repeat;
 }
 
 .actions {
@@ -167,14 +184,13 @@
   min-height: var(--tap-min);
 }
 
-.frame {
+/* Fills a Jharokha opening until real media lands. */
+.framePlaceholder {
   display: grid;
   place-items: center;
-  aspect-ratio: 4 / 3;
-  padding: var(--space-5);
+  padding: 18% var(--space-4) var(--space-4);
   text-align: center;
-  border: 1px solid var(--rule);
-  border-radius: 50% 50% var(--radius-1) var(--radius-1) / 28% 28% var(--radius-1) var(--radius-1);
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
 }
 
 @media (width >= 768px) {

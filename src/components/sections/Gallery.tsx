@@ -1,4 +1,5 @@
 import { featured } from '@/content/projects';
+import { Jharokha } from '../Jharokha/Jharokha';
 import { Rich } from '../Rich';
 import { Section } from '../Section';
 import { TodoMark } from '../TodoMark';
@@ -23,9 +24,11 @@ export function Gallery() {
                 } as React.CSSProperties
               }
             >
-              <div className={`${s.frame} ${styles.media}`}>
-                {p.mediaTodo ? <TodoMark id={p.mediaTodo} /> : null}
-              </div>
+              <Jharokha ratio={16 / 10}>
+                <div className={`${s.framePlaceholder} ${styles.media}`}>
+                  {p.mediaTodo ? <TodoMark id={p.mediaTodo} /> : null}
+                </div>
+              </Jharokha>
               <p className={s.meta}>{p.tags}</p>
               <h3 id={`p-${p.slug}`}>{p.title}</h3>
               <p>

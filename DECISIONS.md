@@ -80,9 +80,39 @@ Every deviation from the requirements document and every judgment call, dated. N
 34. **Mobile menu and the mobile progress sheet use `<details>`,** so both work without JavaScript. Escape-to-close and focus return come with Phase 3.
 35. **Nav hide-on-scroll is deferred to Phase 3,** where the scroll engine lands.
 36. **Hero calls to action.** "View work" is primary and "Résumé" is secondary, so the two read as distinct.
-37. **Placeholder visuals.** Textile headers are CSS gradients, and the emblem, favicon and 404 guardian are interim outlines. All are replaced by original art in Phase 2. The favicon SVG uses literal hex values because an icon file cannot read CSS variables.
+37. **Placeholder visuals.** Textile headers are CSS gradients, and the emblem, favicon and 404 guardian are interim outlines. All are replaced by original art in Phase 2 (done; see 40–58; textile headers stay until the fallback frames). The favicon SVG uses literal hex values because an icon file cannot read CSS variables.
 
 ### Testing and budgets
 
 38. **Lighthouse CI asserts the Phase 1 thresholds:** Performance 95 or more on mobile, and 95 or more for Accessibility, Best Practices and SEO.
 39. **The JavaScript budget excludes `noModule` polyfills,** which modern browsers never download.
+
+## 2026-12-28 · Phase 2
+
+### Motif library
+
+40. **Geometry as data.** Every motif is a `MotifGeometry` (viewBox, stroked paths in draw-on order, optional fills and dots) with no colour in it. One React wrapper applies the shared line rules: `currentColor`, round caps, non-scaling 1.25–2 px stroke, `pathLength=1` for draw-on, fills at 18% that fade in after the stroke. The same data can seed shader SDFs later.
+41. **Stepped motifs are traced from bitmaps in code.** The Annapakshi and the elephant are drawn as cell grids and outlined by `traceBitmap`, so their edges land on a thread grid the way jacquard and Patola motifs do. Diagonal strokes become one-cell staircases.
+42. **One emblem at every size.** A coarser 12-cell variant for favicons was tried and read worse at 16–32 px than the 24-cell emblem, so it was dropped. The favicon is generated from the emblem by `pnpm icons` with a 2 px stroke on a kajal tile.
+43. **Curved motifs were drafted by helper agents to a written brief** (peacocks; lotus, leaf and vine; Yazhi) that described the style in words and forbade tracing or close imitation. The reference images were not shared with them. Each was iterated against rendered contact sheets; I reviewed every result before use.
+44. **Maanga inner border is drawn separately,** not scaled from the outline, because a scaled copy crossed the outline at the hook.
+45. **Kolam is computed,** a single closed stroke that weaves around the dots, so it draws on as one gesture.
+46. **The jharokha is generated per aspect ratio** (portrait 4:5, media 16:10) with a cusped five-lobe arch, and media is clipped with an `objectBoundingBox` clip path computed for that ratio, so nothing stretches.
+
+### Bands and frames
+
+47. **Border bands are SVG `<pattern>`s,** so they tile to any width with no JavaScript and no images. Variants: temple teeth (stepped towers on a strip), zari stripe (gold lines and a twill texture), motif row (maanga, lotus, annapakshi, elephant, kolam), and the Paithani vine.
+48. **The Paithani vine band may be up to 128 px tall** in the finale; the document's 24–64 px applies to frames, and in Scene 9 the border is the subject. Quick View uses 96 px.
+49. **Every Quick View scene now carries its band** (`sceneBands.ts`): the hero closes with a Kanchipuram stack (zari, annapakshi row, temple teeth) below the name so the name still leads the first viewport; Contact opens with the Paithani vine. The prologue has none because it is the loom. The CSS stand-in headers for hero and contact were removed because the real bands replace them.
+50. **The Yazhi stands beside the contact block on wide screens and below it on narrow ones,** and replaces the 404 outline.
+51. **Portrait and project media sit in jharokha frames** in Quick View and case studies. The Lab keeps plain frames: jute is “coarse, strong, honest”.
+52. **Maanga list bullets use a CSS mask** of a generated SVG, so the bullet takes the scene's accent colour (zari-antique on light grounds, zari-gold on dark).
+53. **A kolam separator** sits between the About copy and the story panels.
+
+### Review tooling
+
+54. **`/design` and `/design/frames/[scene]` are review routes,** built only in development, on Vercel previews, or with `SHOW_DESIGN=1`. Production returns 404, which an e2e test checks. They are `noindex` and not in the sitemap.
+55. **Style frames are static HTML and SVG stills,** not shader renders: one per scene plus the finale, desktop and mobile, built from real content with generated textures (Patola lattice, feathered ikat panels, Madras warp and weft, leheriya waves, bandhani patoda, jamdani layers, jute weave). They fix the look; the WebGL scenes in Phases 3–5 must match them.
+56. **Review screenshots are not committed** (about 30 MB of PNGs). `scripts/style-frames.ts` regenerates them from a design-enabled build.
+57. **`next dev` no longer writes AGENTS.md into the repository** (`agentRules: false`, `experimental.agentUpgrade: false`).
+58. **Generated files are excluded from Prettier** (CONTENT_TODO.md, `src/styles/tokens.ts`) so the sync tests compare like with like; this fixed the Phase 1 CI failure.

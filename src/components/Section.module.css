@@ -6,6 +6,14 @@
   scroll-margin-top: var(--nav-h);
 }
 
+.bandsTop {
+  margin-block: calc(-1 * var(--space-8)) var(--space-8);
+}
+
+.bandsBottom {
+  margin-block: var(--space-8) calc(-1 * var(--space-9));
+}
+
 .inner {
   width: min(100% - 2 * var(--gutter), var(--content-max));
   margin-inline: auto;

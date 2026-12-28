@@ -1,0 +1,41 @@
+.band {
+  display: block;
+  inline-size: 100%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.band svg {
+  display: block;
+  block-size: 100%;
+}
+
+.flip svg {
+  transform: scaleY(-1);
+}
+
+.ground {
+  fill: var(--band-ground);
+  stroke: none;
+}
+
+.accent {
+  fill: var(--band-accent);
+  stroke: none;
+}
+
+.line {
+  stroke: var(--band-line);
+  fill: none;
+}
+
+.dot {
+  fill: var(--band-line);
+  stroke: none;
+}
+
+.fill {
+  fill: var(--band-line);
+  stroke: none;
+  opacity: 0.18;
+}

@@ -1,4 +1,6 @@
 import { about } from '@/content/about';
+import { KolamRule } from '../KolamRule';
+import { Jharokha } from '../Jharokha/Jharokha';
 import { Section } from '../Section';
 import { TodoBlock } from '../TodoMark';
 import s from './sections.module.css';
@@ -9,9 +11,11 @@ export function About() {
     <Section scene="about" title="About">
       <div className={styles.layout}>
         <figure className={styles.portrait}>
-          <div className={s.frame}>
-            <TodoBlock id="PORTRAIT" />
-          </div>
+          <Jharokha ratio={4 / 5}>
+            <div className={s.framePlaceholder}>
+              <TodoBlock id="PORTRAIT" />
+            </div>
+          </Jharokha>
         </figure>
         <div className={styles.copy}>
           {about.copy.map((p) => (
@@ -21,7 +25,7 @@ export function About() {
           ))}
         </div>
         <aside className={styles.facts} aria-label="Quick facts">
-          <ul>
+          <ul className={s.bullets}>
             {about.quickFacts.map((f) => (
               <li key={f}>{f}</li>
             ))}
@@ -30,6 +34,7 @@ export function About() {
         </aside>
       </div>
 
+      <KolamRule />
       <ol className={styles.panels} aria-label="Story so far">
         {about.panels.map((p, i) => (
           <li key={p.id} className={styles.panel}>

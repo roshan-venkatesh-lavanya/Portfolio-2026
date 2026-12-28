@@ -1,0 +1,37 @@
+.frame {
+  position: relative;
+  inline-size: 100%;
+  color: var(--frame-line, var(--focus));
+}
+
+.clipDefs {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+}
+
+.opening {
+  position: absolute;
+  overflow: hidden;
+}
+
+.opening > :global(*) {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.art path {
+  stroke-width: var(--stroke-art);
+  vector-effect: non-scaling-stroke;
+}

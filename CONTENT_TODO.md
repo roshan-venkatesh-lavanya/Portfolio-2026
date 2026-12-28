@@ -19,7 +19,7 @@ Open items: 25
 | `{{ATYPICAL_MEASUREMENT}}` | How the 35% improvement in task completion was measured. Provisional value shown: 35%. | Yes, as a TODO-CONFIRM mark | content/projects.ts |
 | `{{FLAGSHIP_CHOICE}}` | A-CRADDLE (current) or the Lendbuzz pipeline. | No | tracked only |
 | `{{ABOUT_APPROVAL}}` | The About paragraph is the draft from the requirements document and needs Roshan’s approval. | No | tracked only |
-| `{{PORTRAIT}}` | One or two portrait photos for the About jharokha frame. | Yes, as a TODO-CONFIRM mark | content/about.ts, src/components/sections/About.tsx |
+| `{{PORTRAIT}}` | One or two portrait photos for the About jharokha frame. | Yes, as a TODO-CONFIRM mark | app/design/frames/[scene]/page.tsx, content/about.ts, src/components/sections/About.tsx |
 | `{{MEDIA_A_CRADDLE}}` | Photos of the device. | Yes, as a TODO-CONFIRM mark | content/projects.ts |
 | `{{MEDIA_ATYPICAL}}` | Video of at most 8 s, muted, at most 1.5 MB, plus a poster frame. | Yes, as a TODO-CONFIRM mark | content/projects.ts |
 | `{{MEDIA_KAMBAZ}}` | Screenshots of the portal. | Yes, as a TODO-CONFIRM mark | content/projects.ts |

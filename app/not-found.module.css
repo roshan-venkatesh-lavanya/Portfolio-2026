@@ -11,7 +11,8 @@
 }
 
 .guardian {
-  width: 140px;
+  inline-size: min(240px, 55vw);
+  color: var(--terracotta-line);
 }
 
 .title {

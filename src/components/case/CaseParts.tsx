@@ -1,3 +1,4 @@
+import { Jharokha } from '../Jharokha/Jharokha';
 import { projectBySlug } from '@/content/projects';
 import { isTodoId } from '@/content/todos';
 import { Chips, Metrics, ProjectLinks } from '../sections/parts';
@@ -51,7 +52,11 @@ export function Media({ slug }: { slug: string }) {
   return (
     <>
       <h2>Media</h2>
-      <div className={s.frame}>{p.mediaTodo ? <TodoBlock id={p.mediaTodo} /> : null}</div>
+      <Jharokha ratio={16 / 10}>
+        <div className={s.framePlaceholder}>
+          {p.mediaTodo ? <TodoBlock id={p.mediaTodo} /> : null}
+        </div>
+      </Jharokha>
     </>
   );
 }
