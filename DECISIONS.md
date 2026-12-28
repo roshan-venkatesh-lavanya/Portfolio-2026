@@ -1,0 +1,88 @@
+# Decisions
+
+Every deviation from the requirements document and every judgment call, dated. Newest phase last.
+
+## 2026-12-28 · Phase 0 and 1
+
+### Dependencies
+
+1. **Exact pins, two-week rule.** Every package is pinned exactly (`save-exact`) and was published on or before 2026-12-14. Versions were checked against the npm registry and audited before install.
+
+   | Package                             | Version | Published  |
+   | ----------------------------------- | ------- | ---------- |
+   | next, @next/mdx, eslint-config-next | 16.5.1  | 2026-12-07 |
+   | react, react-dom                    | 19.3.1  | 2026-10-14 |
+   | @mdx-js/loader, @mdx-js/react       | 3.1.1   | 2025-08-29 |
+   | lucide-react                        | 1.91.0  | 2026-12-12 |
+   | @fontsource-variable/bodoni-moda    | 5.3.1   | 2026-12-06 |
+   | @fontsource-variable/manrope        | 5.3.2   | 2026-12-06 |
+   | @fontsource/ibm-plex-mono           | 5.3.2   | 2026-12-06 |
+   | typescript                          | 6.0.3   | 2026-04-16 |
+   | @types/react                        | 19.3.3  | 2026-11-25 |
+   | @types/react-dom                    | 19.3.0  | 2026-09-09 |
+   | @types/node                         | 22.20.8 | 2026-12-10 |
+   | @types/mdx                          | 2.0.14  | 2026-06-06 |
+   | eslint                              | 10.17.0 | 2026-12-11 |
+   | typescript-eslint                   | 8.76.0  | 2026-12-14 |
+   | prettier                            | 3.10.3  | 2026-12-14 |
+   | stylelint                           | 18.2.0  | 2026-12-02 |
+   | stylelint-config-standard           | 41.1.0  | 2026-11-20 |
+   | vitest                              | 5.1.2   | 2026-11-25 |
+   | vite                                | 8.4.2   | 2026-12-08 |
+   | @playwright/test                    | 1.63.0  | 2026-09-04 |
+   | @axe-core/playwright                | 4.14.1  | 2026-11-24 |
+   | @lhci/cli                           | 0.17.0  | 2026-12-09 |
+
+2. **Only what Phases 0 and 1 need is installed.** The 3D and motion packages proposed at kickoff (three 0.187.0, @react-three/fiber 9.8.2, @react-three/drei 10.7.9, @react-three/postprocessing 3.2.2, postprocessing 6.39.6, gsap 3.15.1, @gsap/react 2.1.2, lenis 1.3.30, zustand 5.1.0, detect-gpu 5.0.70, @theatre/core and @theatre/studio 0.7.2, @types/three 0.187.0) are added in Phase 3, re-checked for advisories at that time.
+3. **TypeScript 6.0.3, not 7.x.** eslint-config-next and typescript-eslint both require a version below 6.1.
+4. **No @theatre/r3f.** Its only release requires @react-three/fiber 8, but React 19 needs fiber 9. Phase 3 will use @theatre/core with a hand-written camera binding, keeping the document's CatmullRom fallback available. @theatre/studio is AGPL-3.0 and will be development-only, never in the production bundle. Awaiting Roshan's confirmation that a dev-only AGPL tool is acceptable.
+5. **Next's built-in `next/og` replaces `@vercel/og`.** It is the same image engine, already bundled.
+6. **No SVGO.** Its dependency tree carried 2 high and 7 moderate advisories with no patched release. SVGs are hand-authored and kept clean instead. With it removed, `pnpm audit` is clean.
+7. **Playwright 1.63.0.** It matches the Chromium preinstalled in the cloud sandbox; newer versions need a browser download the sandbox blocks. CI installs its own browser.
+8. **Next 16.5.1, not 16.5.2 or 16.5.3.** The newer patches are inside the two-week window and 16.5.1 has no advisories. A security fix would be taken as a logged exception.
+9. **GSAP licence (for Phase 3).** gsap 3.15.1 ships under GSAP's free Standard licence, with SplitText and DrawSVG included in the public package. It allows use on a personal portfolio. It is not an OSI licence.
+10. **GitHub Actions pinned to major tags** (`actions/checkout@v5`, `actions/setup-node@v5`, `actions/upload-artifact@v5`). Commit SHAs could not be verified from the sandbox; pin to SHAs once verified.
+
+### Hosting and repository
+
+11. **Vercel.** Roshan offered Vercel or Netlify; the document specifies Vercel, so the site targets Vercel. Roshan connects the repository in the Vercel dashboard; no tokens live in the repository or the build session.
+12. **`main` created** with an initial commit, at Roshan's request. Work happens on feature branches.
+13. **Reference images stay out of the repository.** `references/` is git-ignored.
+
+### Design tokens and contrast
+
+14. **tokens.css is the source; tokens.ts is generated** by `pnpm tokens`. A unit test fails if they drift or if any other stylesheet hard-codes a colour.
+15. **Peacock teal is a link colour on light grounds only.** On dark grounds it measures about 2:1, so links there use zari gold, which measures 4.86 to 7.74:1.
+16. **Focus ring on light grounds uses antique zari.** Zari gold on muslin is 1.95:1, below the 3:1 a focus indicator needs; antique zari is 4.04:1. Dark grounds keep the zari-gold ring.
+17. **No body text on paithani orange, and ink on jute.** Neither ink (3.60:1) nor ivory (3.72:1) passes 4.5:1 on paithani orange, so it stays a border colour. Ivory on jute is 2.67:1, so the Lab uses ink (5.02:1).
+18. **Zari gold and haldi on Mughal red are large-text only** (4.44 and 4.77:1). Contrast for every pair in use is asserted in `tests/unit/contrast.test.ts`.
+19. **Fonts.** Self-hosted from @fontsource through `next/font/local`: Bodoni Moda with its optical-size axis, Manrope variable, and IBM Plex Mono 400 only. Total 83.4 KB, under the 150 KB budget.
+
+### Content
+
+20. **Placeholder registry.** Strings use the document's double-brace NAME form. Every NAME lives in `content/todos.ts`, renders as a visible TODO-CONFIRM mark, and feeds the generated CONTENT_TODO.md. Notes explaining why an item is open stay in CONTENT_TODO.md and are not shown on the site.
+21. **Lendbuzz stays generic, and the detailed wording is not in the repository.** The repository is public, so storing the product, platform, vendor and call volumes in source would disclose them before approval.
+22. **LinkedIn URL taken from Roshan's full-time résumé; GitHub URL is the account that owns this repository.** Both items were TODO-CONFIRM in the document; Roshan asked that the résumés be used.
+23. **No résumé PDF yet.** Both uploaded résumés print the phone number, which the document forbids on the site. One is tailored to a specific employer, and the other carries the excluded ATS keyword block and Executive Diploma. Until a public version arrives, every Résumé link goes to a `/resume` stand-in page with a TODO-CONFIRM mark.
+24. **Achievement descriptions for NLP, AWS and Deloitte come from the full-time résumé.** The document gave titles only. Deloitte is labelled a simulation.
+25. **Case studies use résumé facts only where they do not conflict.** Kambaz scope and data model, the AWS use of S3, and the network project's normal-versus-malicious framing come from the résumés. Conflicting facts (dataset, degree name, which project owns the 30% cut) stay TODO-CONFIRM. Problem, My role and the failure story are placeholders on every case study.
+26. **Structural copy I wrote, for review:** section headings ("About", "Skills", "Flagship project", "Projects", "Experience", "Achievements", "Education and research", "Lab", "Where the threads cross"), labels such as "Proven by", "Warp" and "Weft", the colophon thank-you paragraph, the 404 link text "Back to the beginning of the saree", and the résumé stand-in text.
+
+### Structure and accessibility
+
+27. **Quick View is the server baseline.** The server always renders Quick View markup; Phase 3's enhancer upgrades it on the client, and reads `?view=quick` and localStorage there because static pages cannot read the query string. The "Skip the cinema" control is a plain link until then.
+28. **The hero name is the single h1 and the LCP element.** The prologue's first-viewport lockup is a paragraph, shown only in cinema mode. In Quick View the prologue is a compact row, so the name, role line, identity line and calls to action sit in the first viewport at 1440 × 900 and 390 × 844.
+29. **Hero textile band sits below the name** so the name leads the first viewport.
+30. **Anchors.** `#work` lands on the flagship (Scene 4a), as the document lists. The gallery (Scene 4b) also has `#projects` so its progress-thread knot has a target.
+31. **The footer sits after `<main>`** so it is the page's contentinfo landmark. It shares the pallu's ground, so it still reads as part of the Contact scene.
+32. **Nav bar, skip links and footer live in a shared page shell, not the root layout,** so the skip links come first in focus order and only the home page offers "Skip to work".
+33. **Progress thread renders on the home page only.** It maps the home scenes; case-study pages link back instead.
+34. **Mobile menu and the mobile progress sheet use `<details>`,** so both work without JavaScript. Escape-to-close and focus return come with Phase 3.
+35. **Nav hide-on-scroll is deferred to Phase 3,** where the scroll engine lands.
+36. **Hero calls to action.** "View work" is primary and "Résumé" is secondary, so the two read as distinct.
+37. **Placeholder visuals.** Textile headers are CSS gradients, and the emblem, favicon and 404 guardian are interim outlines. All are replaced by original art in Phase 2. The favicon SVG uses literal hex values because an icon file cannot read CSS variables.
+
+### Testing and budgets
+
+38. **Lighthouse CI asserts the Phase 1 thresholds:** Performance 95 or more on mobile, and 95 or more for Accessibility, Best Practices and SEO.
+39. **The JavaScript budget excludes `noModule` polyfills,** which modern browsers never download.

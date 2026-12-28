@@ -1,0 +1,113 @@
+/*
+ * Taana-Baana design tokens. This file is the single source of truth.
+ * src/styles/tokens.ts is generated from it with `pnpm tokens`; a unit test
+ * fails if the two drift apart.
+ */
+:root {
+  /* Colour: grounds */
+  --ground-muslin: #f2e6cc;
+  --ground-muslin-deep: #e6d5b0;
+  --ground-kajal: #16110f;
+  --ground-pichwai: #16352a;
+  --ground-mughal: #7a1619;
+  --silk-maroon: #6e1423;
+
+  /* Colour: zari and gold */
+  --zari-gold: #c9a227;
+  --zari-antique: #8c6a1f;
+  --gold-tissue: #c8922e;
+
+  /* Colour: dyes and accents */
+  --madder-red: #a3262a;
+  --indigo: #23407a;
+  --ikat-indigo: #26315c;
+  --haldi: #d9a441;
+  --rani-pink: #c8234a;
+  --peacock-teal: #0f4c5c;
+  --paithani-orange: #d8401f;
+  --paithani-green: #2f5a2e;
+  --leaf-sage: #6e7f5a;
+  --terracotta-line: #b85a40;
+  --jute: #a88b5c;
+
+  /* Colour: text */
+  --ink: #2a1e17;
+  --ivory: #f3e9d2;
+
+  /* Typography: families (next/font injects the real font names) */
+  --font-display: var(--font-bodoni), 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
+  --font-body: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Typography: sizes */
+  --fs-display: clamp(3rem, 8vw, 8rem);
+  --fs-h1: clamp(2.25rem, 5vw, 4.5rem);
+  --fs-h2: clamp(1.5rem, 3vw, 2.5rem);
+  --fs-body: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --fs-caption: 0.75rem;
+  --fs-metric: clamp(2rem, 4vw, 3.5rem);
+  --lh-body: 1.6;
+  --measure: 68ch;
+  --tracking-display: -0.01em;
+  --tracking-caption: 0.12em;
+
+  /* Spacing: 4 px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+  --space-11: 192px;
+
+  /* Grid */
+  --content-max: 1440px;
+  --grid-columns: 4;
+  --gutter: 16px;
+
+  /* Shape */
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --stroke-art: 1.5px;
+  --band-sm: 24px;
+  --band-md: 40px;
+  --band-lg: 64px;
+
+  /* Motion */
+  --dur-micro: 200ms;
+  --dur-fade: 200ms;
+  --dur-art: 900ms;
+  --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in-out: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+
+  /* Interaction */
+  --tap-min: 44px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+
+  /* Layers */
+  --z-canvas: 0;
+  --z-content: 1;
+  --z-thread: 20;
+  --z-nav: 30;
+  --z-menu: 40;
+  --z-skip: 50;
+}
+
+@media (width >= 768px) {
+  :root {
+    --grid-columns: 8;
+    --gutter: 20px;
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+    --grid-columns: 12;
+    --gutter: 24px;
+  }
+}

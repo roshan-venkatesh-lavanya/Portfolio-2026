@@ -1,0 +1,157 @@
+.band {
+  height: clamp(72px, 12vw, 144px);
+  border-radius: var(--radius-1);
+  background-color: var(--ground);
+}
+
+/* Kanchipuram: maroon body, gold zari stripes, temple teeth along the edge */
+.hero {
+  background:
+    linear-gradient(135deg, var(--zari-gold) 25%, transparent 25%) 0 100% / 24px 24px repeat-x,
+    linear-gradient(225deg, var(--zari-gold) 25%, transparent 25%) 0 100% / 24px 24px repeat-x,
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 6px,
+      color-mix(in srgb, var(--zari-gold) 70%, transparent) 6px 7px
+    ),
+    var(--silk-maroon);
+}
+
+/* Kalamkari over pashmina: muslin with fine terracotta pen lines */
+.about {
+  background:
+    repeating-linear-gradient(
+      100deg,
+      transparent 0 18px,
+      color-mix(in srgb, var(--terracotta-line) 45%, transparent) 18px 19.5px
+    ),
+    repeating-linear-gradient(
+      10deg,
+      transparent 0 40px,
+      color-mix(in srgb, var(--leaf-sage) 30%, transparent) 40px 41px
+    ),
+    var(--ground-muslin-deep);
+}
+
+/* Madras checks: coloured stripes summed on both axes */
+.skills {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--madder-red) 70%, transparent) 0 18px,
+      transparent 18px 30px,
+      color-mix(in srgb, var(--indigo) 70%, transparent) 30px 44px,
+      color-mix(in srgb, var(--haldi) 70%, transparent) 44px 52px,
+      transparent 52px 64px,
+      color-mix(in srgb, var(--peacock-teal) 70%, transparent) 64px 80px,
+      color-mix(in srgb, var(--rani-pink) 70%, transparent) 80px 90px,
+      color-mix(in srgb, var(--paithani-green) 70%, transparent) 90px 104px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--madder-red) 55%, transparent) 0 18px,
+      transparent 18px 30px,
+      color-mix(in srgb, var(--indigo) 55%, transparent) 30px 44px,
+      color-mix(in srgb, var(--haldi) 55%, transparent) 44px 52px,
+      transparent 52px 64px,
+      color-mix(in srgb, var(--peacock-teal) 55%, transparent) 64px 80px,
+      color-mix(in srgb, var(--rani-pink) 55%, transparent) 80px 90px,
+      color-mix(in srgb, var(--paithani-green) 55%, transparent) 90px 104px
+    ),
+    var(--ground-kajal);
+}
+
+/* Patan Patola: stepped diamond grid in the five Patola colours */
+.flagship {
+  background:
+    conic-gradient(
+        from 45deg,
+        var(--madder-red) 0 25%,
+        var(--indigo) 0 50%,
+        var(--haldi) 0 75%,
+        var(--paithani-green) 0
+      )
+      0 0 / 48px 48px,
+    var(--ground-mughal);
+}
+
+/* Ikat: feathered diamonds on ikat indigo */
+.work {
+  background:
+    radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--ivory) 85%, transparent) 30%,
+        transparent 70%
+      )
+      0 0 / 56px 40px,
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 3px,
+      color-mix(in srgb, var(--ikat-indigo) 60%, transparent) 3px 5px
+    ),
+    var(--ikat-indigo);
+}
+
+/* Leheriya: diagonal resist-dyed waves */
+.experience {
+  background: repeating-linear-gradient(
+    -38deg,
+    var(--rani-pink) 0 14px,
+    var(--ground-muslin) 14px 22px,
+    var(--haldi) 22px 34px,
+    var(--ground-muslin) 34px 42px,
+    var(--madder-red) 42px 52px,
+    var(--ground-muslin) 52px 60px
+  );
+}
+
+/* Bandhani: tied dots, ivory and haldi on Mughal red */
+.achievements {
+  background:
+    radial-gradient(circle, var(--ivory) 0 2.5px, transparent 3px) 0 0 / 18px 18px,
+    radial-gradient(circle, var(--haldi) 0 2px, transparent 2.5px) 9px 9px / 18px 18px,
+    var(--ground-mughal);
+}
+
+/* Jamdani: sheer muslin with small inlaid motifs scattered across it */
+.education {
+  background:
+    radial-gradient(circle, var(--madder-red) 0 2.5px, transparent 3px) 12px 14px / 96px 56px,
+    radial-gradient(circle, var(--paithani-green) 0 2.5px, transparent 3px) 48px 38px / 96px 56px,
+    radial-gradient(circle, var(--haldi) 0 2.5px, transparent 3px) 80px 10px / 96px 56px,
+    radial-gradient(circle, var(--ink) 0 2px, transparent 2.5px) 30px 44px / 96px 56px,
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ivory) 60%, transparent) 0 1px,
+      transparent 1px 4px
+    ),
+    var(--ground-muslin-deep);
+}
+
+/* Jute: coarse basket weave */
+.lab {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--ink) 18%, transparent) 0 2px,
+      transparent 2px 7px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ivory) 22%, transparent) 0 3px,
+      transparent 3px 8px
+    ),
+    var(--jute);
+}
+
+/* Paithani: orange border, gold band, temple teeth */
+.contact {
+  background:
+    linear-gradient(135deg, var(--paithani-orange) 25%, transparent 25%) 0 100% / 24px 24px repeat-x,
+    linear-gradient(225deg, var(--paithani-orange) 25%, transparent 25%) 0 100% / 24px 24px repeat-x,
+    linear-gradient(
+      var(--paithani-orange) 0 18%,
+      var(--gold-tissue) 18% 82%,
+      var(--paithani-orange) 82%
+    );
+}

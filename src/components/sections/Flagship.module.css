@@ -1,0 +1,50 @@
+.card {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 900px;
+  padding: var(--space-6);
+  background: color-mix(in srgb, var(--ground-kajal) 35%, var(--ground-mughal));
+  border: 1px solid color-mix(in srgb, var(--haldi) 50%, transparent);
+  border-radius: var(--radius-2);
+}
+
+.card p {
+  margin: 0;
+}
+
+.name {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: var(--fs-h1);
+  line-height: 1;
+}
+
+.sub {
+  font-family: var(--font-body);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.layers {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.layerTag {
+  display: inline-block;
+  min-width: 5ch;
+  margin-right: var(--space-2);
+  padding: 0 var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-caption);
+  color: var(--ink);
+  text-transform: uppercase;
+  background: var(--haldi);
+  border-radius: var(--radius-1);
+}

@@ -1,0 +1,16 @@
+.card {
+  height: 100%;
+  background: color-mix(in srgb, var(--ground-kajal) 25%, var(--ikat-indigo));
+  border-top: 6px solid var(--ikat-a);
+}
+
+.media {
+  aspect-ratio: 16 / 9;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--ikat-a) 30%, transparent) 0 4px,
+      transparent 4px 9px
+    ),
+    color-mix(in srgb, var(--ikat-b) 10%, transparent);
+}

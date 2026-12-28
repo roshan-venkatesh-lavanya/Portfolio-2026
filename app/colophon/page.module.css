@@ -1,0 +1,5 @@
+.textiles {
+  display: grid;
+  gap: var(--space-4);
+  padding-left: 1.5em;
+}

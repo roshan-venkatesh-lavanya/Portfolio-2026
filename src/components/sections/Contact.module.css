@@ -1,0 +1,33 @@
+.pallu {
+  border-top: var(--band-md) solid var(--paithani-orange);
+  padding-bottom: var(--space-6);
+}
+
+.block {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 760px;
+  padding: var(--space-6);
+  border: 2px solid var(--zari-gold);
+  border-radius: var(--radius-1);
+  outline: 6px solid color-mix(in srgb, var(--paithani-orange) 70%, transparent);
+  outline-offset: 4px;
+}
+
+.block p {
+  margin: 0;
+}
+
+.looking {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: baseline;
+}
+
+.email a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-family: var(--font-mono);
+}

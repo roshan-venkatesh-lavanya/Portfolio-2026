@@ -1,0 +1,35 @@
+.timeline {
+  display: grid;
+  gap: var(--space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.role {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: var(--space-5);
+  border-left: 4px solid var(--rani-pink);
+}
+
+.role:nth-child(2) {
+  border-left-color: var(--haldi);
+}
+
+.role:nth-child(3) {
+  border-left-color: var(--madder-red);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-h2);
+}
+
+.org {
+  font-style: italic;
+}
+
+.notice {
+  margin: 0;
+}

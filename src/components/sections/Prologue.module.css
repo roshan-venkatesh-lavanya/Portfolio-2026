@@ -1,0 +1,63 @@
+/* Quick View prologue: a compact row so the hero name stays in the first viewport. */
+.prologue {
+  padding-block: var(--space-5);
+}
+
+.prologue > div {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) 1fr;
+  gap: var(--space-2) var(--space-5);
+  align-items: center;
+}
+
+.prologue > div > div:first-child {
+  display: contents;
+}
+
+.card {
+  grid-row: span 2;
+  width: 100%;
+  filter: drop-shadow(0 8px 16px rgb(0 0 0 / 45%));
+}
+
+.line {
+  grid-column: 2;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--zari-gold);
+}
+
+.lockup {
+  display: none;
+}
+
+:global(html[data-mode='cinema']) .lockup {
+  display: grid;
+}
+
+.lockupName,
+.lockupRole,
+.hint {
+  margin: 0;
+}
+
+.lockupName {
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-caption);
+  text-transform: uppercase;
+}
+
+@media (width >= 768px) {
+  .prologue > div {
+    grid-template-columns: minmax(0, 260px) 1fr;
+  }
+}

@@ -1,0 +1,24 @@
+.pinned {
+  background: var(--ground-muslin);
+  border: 0;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 30%, transparent);
+
+  --link: var(--peacock-teal);
+}
+
+.photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-4);
+  text-align: center;
+  background: var(--ground-muslin-deep);
+}
+
+.learning {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: baseline;
+  margin: var(--space-7) 0 0;
+}
