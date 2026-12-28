@@ -17,7 +17,8 @@ import { GeometryMotif } from '@/src/components/Motif/GeometryMotif';
 import { leaf, lotusBloom, lotusTop } from '@/src/components/Motif/lotus.geometry';
 import { peacockKalamkari, peacockPaithani } from '@/src/components/Motif/peacock.geometry';
 import { yazhi } from '@/src/components/Motif/yazhi.geometry';
-import { PunchCard } from '@/src/components/PunchCard';
+import { CharmRow } from '@/src/components/Charm/CharmRow';
+import { Loom } from '@/src/components/Loom/Loom';
 import { Rich, richToPlain } from '@/src/components/Rich';
 import { TodoBlock } from '@/src/components/TodoMark';
 import { showDesign } from '@/src/lib/design-gate';
@@ -100,32 +101,17 @@ function Frame({ id }: { id: FrameId }) {
         <section className={`${styles.frame} ${styles.loom}`} data-tone="dark">
           <Chrome active={0} />
           <div className={styles.loomCard}>
-            <PunchCard />
+            <Loom title={false} />
           </div>
-          <svg
-            className={styles.loomThreads}
-            viewBox="0 0 1000 400"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            {Array.from({ length: 8 }, (_, i) => (
-              <path
-                key={i}
-                d={`M0 ${60 + i * 40} C 300 ${60 + i * 40}, 520 ${170 + i * 8}, 1000 ${176 + i * 7}`}
-                fill="none"
-                stroke="var(--zari-gold)"
-                strokeWidth={i % 3 === 0 ? 2 : 1}
-                vectorEffect="non-scaling-stroke"
-                opacity={0.55 + (i % 4) * 0.12}
-              />
-            ))}
-          </svg>
           <div className={styles.loomText}>
-            <p className={styles.loomLine}>I weave with code.</p>
+            <p className={`${styles.loomLine} zari-text`}>I weave with code.</p>
+            <p className={styles.mono}>
+              Nesavu (<span lang="ta">நெசவு</span>): weaving, in Tamil
+            </p>
           </div>
           <div className={styles.capBox}>
             {cap('loom')}
-            <Label n="0" beat="punch card unravels into thread, 60%" />
+            <Label n="0" beat="the shuttle passes; the gold border weaves itself, 60%" />
           </div>
         </section>
       );
@@ -136,13 +122,14 @@ function Frame({ id }: { id: FrameId }) {
           <Chrome active={1} />
           <GeometryMotif geometry={annapakshi} className={styles.heroButta} stroke={1.75} />
           <div className={styles.heroText}>
-            <h1 className={styles.heroName}>{identity.name}</h1>
+            <h1 className={`${styles.heroName} zari-text`}>{identity.name}</h1>
             <p className={styles.mono}>{identity.roleLine}</p>
             <p className={styles.heroId}>{identity.identityLine}</p>
             <p className={styles.btns}>
               <span className={styles.btn}>View work</span>
               <span className={styles.btnSecondary}>Résumé</span>
             </p>
+            <CharmRow className={styles.heroCharms} />
           </div>
           <div className={styles.bottomBands}>
             <BorderBand variant="zari" height={24} />

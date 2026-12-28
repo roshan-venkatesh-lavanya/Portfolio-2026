@@ -74,12 +74,33 @@ export function BorderBand({
 }: BorderBandProps) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const h = Math.min(variant === 'paithani' ? 128 : 64, Math.max(24, height));
+  // Zari gold paints with a metallic gradient so it catches the light like
+  // real gold thread; every other colour is flat.
+  const paint = (c: BandColor) =>
+    c === 'zari-gold' ? `url(#${id}z) var(--zari-gold)` : `var(--${c})`;
   const vars = {
-    '--band-ground': `var(--${ground})`,
-    '--band-line': `var(--${line})`,
-    '--band-accent': `var(--${accent})`,
+    '--band-ground': paint(ground),
+    '--band-line': paint(line),
+    '--band-accent': paint(accent),
     height: `${h}px`,
   } as React.CSSProperties;
+  const metal = (
+    <linearGradient
+      id={`${id}z`}
+      gradientUnits="userSpaceOnUse"
+      x1="0"
+      y1="0"
+      x2={f(h * 2.4)}
+      y2={h}
+      spreadMethod="reflect"
+    >
+      <stop offset="0" style={{ stopColor: 'var(--gold-tissue)' }} />
+      <stop offset="0.38" style={{ stopColor: 'var(--zari-gold)' }} />
+      <stop offset="0.52" style={{ stopColor: 'var(--zari-highlight)' }} />
+      <stop offset="0.66" style={{ stopColor: 'var(--zari-gold)' }} />
+      <stop offset="1" style={{ stopColor: 'var(--gold-tissue)' }} />
+    </linearGradient>
+  );
 
   let defs: React.ReactNode;
   let body: React.ReactNode;
@@ -233,7 +254,10 @@ export function BorderBand({
       data-band={variant}
     >
       <svg width="100%" height={h} focusable="false">
-        <defs>{defs}</defs>
+        <defs>
+          {metal}
+          {defs}
+        </defs>
         {body}
       </svg>
     </div>

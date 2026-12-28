@@ -58,7 +58,8 @@
 .navResume {
   padding: var(--space-2) var(--space-3);
   color: var(--ink);
-  background: var(--zari-gold);
+  background: var(--zari-gold) var(--zari-metal);
+  background-size: 220% 100%;
   border-radius: var(--radius-1);
 }
 
@@ -176,12 +177,20 @@
 
 .btn {
   color: var(--ink);
-  background: var(--zari-gold);
+  background: var(--zari-gold) var(--zari-metal);
+  background-size: 220% 100%;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 35%),
+    inset 0 -1px 0 rgb(0 0 0 / 25%);
 }
 
 .btnSecondary {
   color: var(--fg);
   border: 1px solid var(--zari-gold);
+}
+
+.heroCharms {
+  margin-block-start: var(--space-5);
 }
 
 .chipGold {
@@ -243,26 +252,16 @@
 
 .loomCard {
   position: absolute;
-  top: 50%;
-  left: 7%;
-  inline-size: min(34vw, 460px);
-  rotate: -4deg;
-  translate: 0 -50%;
-  box-shadow: 0 30px 80px rgb(0 0 0 / 55%);
-}
-
-.loomThreads {
-  position: absolute;
-  top: 26%;
-  left: 36%;
-  inline-size: 64%;
-  block-size: 48%;
+  top: 11%;
+  left: 5%;
+  inline-size: 90%;
+  filter: drop-shadow(0 24px 40px rgb(0 0 0 / 55%));
 }
 
 .loomText {
   position: absolute;
-  right: 9%;
-  bottom: 22%;
+  bottom: 25%;
+  left: 7%;
 }
 
 .loomLine {
@@ -276,6 +275,14 @@
 /* 1 Hero */
 .hero {
   background: var(--silk-maroon);
+}
+
+/* Keep the caption clear of the hero's charm row. */
+@media (width >= 768px) {
+  .hero .capBox {
+    right: var(--space-8);
+    left: auto;
+  }
 }
 
 .heroButta {
@@ -855,21 +862,18 @@
   }
 
   .loomCard {
-    top: 24%;
-    left: 50%;
-    inline-size: 78%;
-    translate: -50% -30%;
-  }
-
-  .loomThreads {
-    top: 46%;
+    top: 16%;
     left: 0;
     inline-size: 100%;
-    block-size: 22%;
+    aspect-ratio: 4 / 3;
+  }
+
+  .loomCard svg {
+    block-size: 100%;
   }
 
   .loomText {
-    right: var(--space-4);
+    left: var(--space-4);
     bottom: 30%;
   }
 

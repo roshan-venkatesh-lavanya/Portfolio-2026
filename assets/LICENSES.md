@@ -32,6 +32,8 @@ All motifs are original drawings made for this site, inspired by the textile tra
 | Jharokha arch                           | `jharokha.geometry.ts`                                  | Generated for any aspect ratio                                                  |
 | Kolam chain and knot                    | `kolam.geometry.ts`                                     | Computed single-line loops around dots                                          |
 | Jacquard punch card                     | `src/components/PunchCard.tsx`                          | Generated in code from the ASCII bits of ROSHAN                                 |
+| Handloom (nesavu) prologue              | `src/components/Loom/`                                  | Generated in code; tech glyphs and ROSHAN binary woven as gold floats           |
+| Personal charms (7)                     | `charms.geometry.ts`                                    | Drawn as Bézier data to a written brief                                         |
 | Border bands: temple, zari, motif, vine | `src/components/BorderBand/`                            | SVG patterns generated in code                                                  |
 | Style-frame textures                    | `app/design/frames/textures.tsx`                        | Review only; Patola, ikat, Madras, leheriya, bandhani, jamdani and jute in code |
 | Placeholder textile headers             | `src/components/TextileHeader.module.css`               | CSS gradients; replaced by fallback frames in Phases 3–5                        |

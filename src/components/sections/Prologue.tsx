@@ -1,5 +1,5 @@
 import { identity } from '@/content/identity';
-import { PunchCard } from '../PunchCard';
+import { Loom } from '../Loom/Loom';
 import { Section } from '../Section';
 import styles from './Prologue.module.css';
 
@@ -7,11 +7,14 @@ export function Prologue() {
   return (
     <Section
       scene="loom"
-      ariaLabel="Prologue: the Jacquard loom"
+      ariaLabel="Prologue: the handloom"
       className={styles.prologue}
-      headerSlot={<PunchCard className={styles.card} />}
+      headerSlot={<Loom className={styles.loom} />}
     >
-      <p className={styles.line}>I weave with code.</p>
+      <p className={`${styles.line} zari-text`}>I weave with code.</p>
+      <p className={styles.nesavu}>
+        Nesavu (<span lang="ta">நெசவு</span>): weaving, in Tamil
+      </p>
       {/* First-viewport lockup for the cinematic prologue; hidden in Quick View, where the hero follows directly. */}
       <div className={styles.lockup} data-cinema-only>
         <p className={styles.lockupName}>{identity.name}</p>

@@ -10,6 +10,7 @@ export const colors = {
   zariGold: '#C9A227',
   zariAntique: '#8C6A1F',
   goldTissue: '#C8922E',
+  zariHighlight: '#F2D98A',
   madderRed: '#A3262A',
   indigo: '#23407A',
   ikatIndigo: '#26315C',
@@ -36,6 +37,7 @@ export const colorsRgb = {
   zariGold: [0.7882, 0.6353, 0.1529],
   zariAntique: [0.5490, 0.4157, 0.1216],
   goldTissue: [0.7843, 0.5725, 0.1804],
+  zariHighlight: [0.9490, 0.8510, 0.5412],
   madderRed: [0.6392, 0.1490, 0.1647],
   indigo: [0.1373, 0.2510, 0.4784],
   ikatIndigo: [0.1490, 0.1922, 0.3608],
@@ -52,6 +54,8 @@ export const colorsRgb = {
 } as const satisfies Record<string, readonly [number, number, number]>;
 
 export const tokens = {
+  zariMetal: "linear-gradient(\n    105deg,\n    var(--gold-tissue) 0%,\n    var(--zari-gold) 28%,\n    var(--zari-highlight) 46%,\n    var(--zari-gold) 60%,\n    var(--gold-tissue) 82%,\n    var(--zari-gold) 100%\n  )",
+  zariMetalHover: "linear-gradient(\n    105deg,\n    var(--zari-gold) 0%,\n    var(--zari-highlight) 40%,\n    var(--zari-gold) 70%,\n    var(--gold-tissue) 100%\n  )",
   fontDisplay: "var(--font-bodoni), 'Bodoni Moda', 'Didot', 'Times New Roman', serif",
   fontBody: "var(--font-manrope), 'Manrope', system-ui, sans-serif",
   fontMono: "var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace",
@@ -112,6 +116,9 @@ export const cssVar = {
   zariGold: '--zari-gold',
   zariAntique: '--zari-antique',
   goldTissue: '--gold-tissue',
+  zariHighlight: '--zari-highlight',
+  zariMetal: '--zari-metal',
+  zariMetalHover: '--zari-metal-hover',
   madderRed: '--madder-red',
   indigo: '--indigo',
   ikatIndigo: '--ikat-indigo',

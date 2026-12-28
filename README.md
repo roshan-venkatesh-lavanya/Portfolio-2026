@@ -71,7 +71,7 @@ All copy lives in `content/`. Scene code never holds copy.
 
 ## Design system and motifs
 
-Motifs are plain path data in `src/components/Motif/*.geometry.ts`, rendered by `GeometryMotif` with the shared line rules (colour from CSS `color`, non-scaling stroke, draw-on via `pathLength`). Border bands (`src/components/BorderBand`) and the jharokha frame (`src/components/Jharokha`) are generated in code. Each scene's band is set in `sceneBands.ts`.
+Motifs are plain path data in `src/components/Motif/*.geometry.ts`, rendered by `GeometryMotif` with the shared line rules (colour from CSS `color`, non-scaling stroke, draw-on via `pathLength`). Border bands (`src/components/BorderBand`) and the jharokha frame (`src/components/Jharokha`) are generated in code. Each scene's band is set in `sceneBands.ts`. The prologue handloom is `src/components/Loom/` (its woven tech border comes from `weave.ts`), and the hero's “Beyond work” charms read their notes from `content/personal.ts`.
 
 To review the system, run `pnpm dev` and open `/design` (every motif, band, frame, button and focus state) and `/design/frames/hero` (one style frame per scene: loom, hero, about, skills, flagship, work, experience, achievements, education, lab, contact, finale). These routes 404 in production unless built with `SHOW_DESIGN=1`; Vercel previews show them.
 

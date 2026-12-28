@@ -1,4 +1,5 @@
 import { identity } from '@/content/identity';
+import { CharmRow } from '../Charm/CharmRow';
 import { Section } from '../Section';
 import s from './sections.module.css';
 import styles from './Hero.module.css';
@@ -6,7 +7,7 @@ import styles from './Hero.module.css';
 export function Hero() {
   return (
     <Section scene="hero" labelledBy="hero-name" className={styles.hero} headerPosition="after">
-      <h1 id="hero-name" className={styles.name}>
+      <h1 id="hero-name" className={`${styles.name} zari-text`}>
         {identity.name}
       </h1>
       <p className={styles.role}>{identity.roleLine}</p>
@@ -23,6 +24,7 @@ export function Hero() {
           </a>
         </li>
       </ul>
+      <CharmRow className={styles.charms} />
     </Section>
   );
 }

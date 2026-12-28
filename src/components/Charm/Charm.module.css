@@ -1,0 +1,129 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: center;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--tracking-caption);
+  text-transform: uppercase;
+  color: var(--zari-gold);
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.charm {
+  position: relative;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  inline-size: var(--tap-min);
+  block-size: var(--tap-min);
+  padding: 0;
+  color: var(--zari-gold);
+  cursor: help;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  transition:
+    color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.icon {
+  inline-size: 26px;
+  block-size: 26px;
+}
+
+.charm:hover .button,
+.button:focus-visible,
+.charm[data-state='open'] .button {
+  color: var(--zari-highlight);
+  transform: translateY(-2px) rotate(-6deg);
+}
+
+/* The note sits above the charm, joined to it by a transparent bridge so the
+   pointer can move onto it without it closing (WCAG 1.4.13, hoverable). */
+.tip {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: calc(100% + 8px);
+  inset-inline-start: 50%;
+  inline-size: max-content;
+  max-inline-size: min(16rem, 80vw);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+  color: var(--ink);
+  pointer-events: none;
+  visibility: hidden;
+  background: var(--zari-gold) var(--zari-metal);
+  border-radius: var(--radius-2);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 40%);
+  opacity: 0;
+  translate: -50% 4px;
+  transition:
+    opacity var(--dur-micro) var(--ease-out),
+    translate var(--dur-micro) var(--ease-out),
+    visibility 0s linear var(--dur-micro);
+}
+
+.tip::after {
+  position: absolute;
+  inset: 100% 0 -10px;
+  content: '';
+}
+
+/* Keep edge notes on screen. */
+.charm:nth-child(-n + 2) .tip {
+  inset-inline-start: 0;
+  translate: 0 4px;
+}
+
+.charm:nth-last-child(-n + 2) .tip {
+  inset-inline: auto 0;
+  translate: 0 4px;
+}
+
+.charm[data-state='auto']:is(:hover, :focus-within) .tip,
+.charm[data-state='open'] .tip {
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  translate: -50% 0;
+  transition-delay: 0s;
+}
+
+.charm:nth-child(-n + 2)[data-state='auto']:is(:hover, :focus-within) .tip,
+.charm:nth-child(-n + 2)[data-state='open'] .tip,
+.charm:nth-last-child(-n + 2)[data-state='auto']:is(:hover, :focus-within) .tip,
+.charm:nth-last-child(-n + 2)[data-state='open'] .tip {
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .tip {
+    transition: none;
+  }
+
+  .charm:hover .button,
+  .button:focus-visible,
+  .charm[data-state='open'] .button {
+    transform: none;
+  }
+}

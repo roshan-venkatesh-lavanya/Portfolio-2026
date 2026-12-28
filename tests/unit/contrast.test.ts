@@ -11,6 +11,8 @@ const BODY: [C, C][] = [
   ['ink', 'zariGold'],
   ['ink', 'goldTissue'],
   ['ink', 'haldi'],
+  // Ink on every stop of the metallic zari gradient (primary buttons, nav Résumé).
+  ['ink', 'zariHighlight'],
   ['ivory', 'groundKajal'],
   ['ivory', 'groundMughal'],
   ['ivory', 'silkMaroon'],
@@ -24,6 +26,11 @@ const BODY: [C, C][] = [
 ];
 const LARGE: [C, C][] = [
   ['zariGold', 'groundMughal'],
+  // Every stop of the metallic gradient text (hero name, prologue line).
+  ['goldTissue', 'silkMaroon'],
+  ['goldTissue', 'groundKajal'],
+  ['zariHighlight', 'silkMaroon'],
+  ['zariHighlight', 'groundKajal'],
   ['haldi', 'groundMughal'],
 ];
 // Focus rings and meaningful graphics need 3:1 against their ground.

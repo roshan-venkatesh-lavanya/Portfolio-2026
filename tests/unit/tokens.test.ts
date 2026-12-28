@@ -71,3 +71,14 @@ describe('design tokens', () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe('metallic zari', () => {
+  it('builds its gradients only from gold tokens', () => {
+    const gold = new Set(['gold-tissue', 'zari-gold', 'zari-highlight']);
+    for (const name of ['zari-metal', 'zari-metal-hover']) {
+      const refs = [...(tokens[name] ?? '').matchAll(/var\(--([a-z-]+)\)/g)].map((m) => m[1]);
+      expect(refs.length, name).toBeGreaterThan(2);
+      for (const r of refs) expect(gold.has(r!), `${name} uses ${r}`).toBe(true);
+    }
+  });
+});

@@ -37,6 +37,38 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+ * Metallic zari text: the gold gradient clipped to the letters, with one slow
+ * sheen sweep on load. Plain zari gold where clipping is unsupported.
+ */
+.zari-text {
+  color: var(--zari-gold);
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .zari-text {
+    color: transparent;
+    background: var(--zari-metal);
+    background-position: 0% 0;
+    background-size: 240% 100%;
+    /* stylelint-disable-next-line property-no-vendor-prefix */
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 1px 0 rgb(0 0 0 / 35%));
+    animation: zari-sheen 2.8s var(--ease-out) 0.2s both;
+  }
+}
+
+@keyframes zari-sheen {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: 0% 0;
+  }
+}
+
 /* Tone: every section declares light or dark; text, links and focus follow. */
 [data-tone='light'] {
   --fg: var(--ink);

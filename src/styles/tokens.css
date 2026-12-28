@@ -17,6 +17,26 @@
   --zari-antique: #8c6a1f;
   --gold-tissue: #c8922e;
 
+  /* Metallic zari (Roshan, Phase 2 review): one added highlight and two gradients
+     built only from gold tokens. See DECISIONS.md. */
+  --zari-highlight: #f2d98a;
+  --zari-metal: linear-gradient(
+    105deg,
+    var(--gold-tissue) 0%,
+    var(--zari-gold) 28%,
+    var(--zari-highlight) 46%,
+    var(--zari-gold) 60%,
+    var(--gold-tissue) 82%,
+    var(--zari-gold) 100%
+  );
+  --zari-metal-hover: linear-gradient(
+    105deg,
+    var(--zari-gold) 0%,
+    var(--zari-highlight) 40%,
+    var(--zari-gold) 70%,
+    var(--gold-tissue) 100%
+  );
+
   /* Colour: dyes and accents */
   --madder-red: #a3262a;
   --indigo: #23407a;
