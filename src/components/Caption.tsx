@@ -22,7 +22,7 @@ function withLang(technique: string) {
 /** Textile caption: NAME · region · one-line technique, in mono uppercase. */
 export function Caption({ parts }: { parts: CaptionPart[] }) {
   return (
-    <p className={styles.caption}>
+    <p className={styles.caption} data-caption>
       {parts.map((p, i) => (
         <span key={p.name} className={styles.part}>
           {i > 0 ? <span aria-hidden="true">; </span> : null}

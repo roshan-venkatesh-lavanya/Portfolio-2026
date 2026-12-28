@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { MODE_SCRIPT } from '@/src/motion/mode';
 import { SITE_DESCRIPTION, SITE_TITLE, siteUrl } from '@/src/lib/site';
 import { bodoni, manrope, plexMono } from './fonts';
 import './globals.css';
@@ -29,8 +30,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       data-mode="quick"
+      // The head script below may switch data-mode before paint.
+      suppressHydrationWarning
       className={`${bodoni.variable} ${manrope.variable} ${plexMono.variable}`}
     >
+      <head>
+        {/* Chooses Quick View or cinema before first paint, so nothing shifts after load. */}
+        <script dangerouslySetInnerHTML={{ __html: MODE_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

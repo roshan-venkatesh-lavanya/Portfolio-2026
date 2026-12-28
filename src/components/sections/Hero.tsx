@@ -7,12 +7,20 @@ import styles from './Hero.module.css';
 export function Hero() {
   return (
     <Section scene="hero" labelledBy="hero-name" className={styles.hero} headerPosition="after">
-      <h1 id="hero-name" className={`${styles.name} zari-text`}>
-        {identity.name}
-      </h1>
-      <p className={styles.role}>{identity.roleLine}</p>
-      <p className={styles.identity}>{identity.identityLine}</p>
-      <ul className={s.actions}>
+      <div className={styles.nameWrap}>
+        <h1 id="hero-name" className={`${styles.name} zari-text`}>
+          {identity.name}
+        </h1>
+        {/* Cinema: the gold weft that crosses as each line of the name is woven in. */}
+        <span className={styles.weftBar} aria-hidden="true" data-weft />
+      </div>
+      <p className={styles.role} data-reveal>
+        {identity.roleLine}
+      </p>
+      <p className={styles.identity} data-reveal>
+        {identity.identityLine}
+      </p>
+      <ul className={s.actions} data-reveal>
         <li>
           <a className={s.btn} href="#work">
             View work
@@ -24,7 +32,7 @@ export function Hero() {
           </a>
         </li>
       </ul>
-      <CharmRow className={styles.charms} />
+      <CharmRow className={styles.charms} data-reveal />
     </Section>
   );
 }

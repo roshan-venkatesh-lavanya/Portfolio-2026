@@ -9,7 +9,7 @@ import styles from './ProgressThread.module.css';
  */
 export function ProgressThread() {
   return (
-    <nav aria-label="Scenes" className={styles.nav}>
+    <nav aria-label="Scenes" className={styles.nav} data-progress-thread>
       <ol className={styles.thread}>
         {scenes.map((s) => (
           <li key={s.id}>

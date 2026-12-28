@@ -32,10 +32,20 @@
   width: 100%;
   height: 3px;
   padding-inline: var(--space-2);
+  background: color-mix(in srgb, var(--zari-gold) 35%, transparent);
+}
+
+.barLine::before {
+  position: absolute;
+  inset: 0;
+  content: '';
   background: var(--zari-gold);
+  transform: scaleX(var(--progress, 1));
+  transform-origin: left;
 }
 
 .barKnot {
+  position: relative;
   width: 7px;
   height: 7px;
   background: var(--ivory);
@@ -104,7 +114,20 @@
     width: 2px;
     content: '';
     background: var(--zari-gold);
-    opacity: 0.85;
+    opacity: 0.3;
+  }
+
+  /* The thread fills with scroll progress (--progress, 0..1, set by script). */
+  .thread::after {
+    position: absolute;
+    top: 0;
+    right: 21px;
+    bottom: 0;
+    width: 2px;
+    content: '';
+    background: var(--zari-gold);
+    transform: scaleY(var(--progress, 1));
+    transform-origin: top;
   }
 
   .knot {
@@ -143,6 +166,10 @@
     border-radius: var(--radius-1);
     opacity: 0;
     clip-path: inset(50%);
+  }
+
+  .knot[aria-current='true'] .dot {
+    background: var(--zari-gold);
   }
 
   .knot:hover .dot,

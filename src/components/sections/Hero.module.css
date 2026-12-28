@@ -30,3 +30,82 @@
 .charms {
   margin-block-start: var(--space-6);
 }
+
+/* Cinema: a full-screen stage over the live Kanchipuram border. */
+:global(html[data-mode='cinema']) .hero {
+  display: grid;
+  align-content: start;
+  min-block-size: 100svh;
+  padding-block: calc(var(--nav-h) + var(--space-3)) var(--space-4);
+  overflow: clip;
+}
+
+/* The woven border fills the lower quarter of the frame; keep the text above it. */
+:global(html[data-mode='cinema']) .hero .name {
+  margin-block-end: var(--space-3);
+  font-size: clamp(3rem, min(8.5vw, 13svh), 8rem);
+}
+
+:global(html[data-mode='cinema']) .hero .identity {
+  margin-block-end: var(--space-4);
+}
+
+:global(html[data-mode='cinema']) .hero .charms {
+  margin-block-start: var(--space-3);
+}
+
+:global(html[data-mode='cinema']) .hero > div > div:last-child {
+  margin-block-start: var(--space-3);
+}
+
+:global(html[data-canvas]) .hero {
+  background: transparent;
+  text-shadow: 0 1px 14px rgb(22 17 15 / 70%);
+}
+
+/* The canvas draws the border; the HTML band stack is the Quick View version. */
+:global(html[data-canvas]) .hero > [data-bands] {
+  display: none;
+}
+
+.weftBar {
+  display: none;
+}
+
+:global(html[data-mode='cinema']) .weftBar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  display: block;
+  inline-size: 2px;
+  pointer-events: none;
+  background: var(--zari-highlight);
+  box-shadow: 0 0 12px var(--zari-gold);
+  opacity: 0;
+}
+
+.nameWrap {
+  position: relative;
+}
+
+/* Metallic text is painted through transparent glyphs; a text shadow would show through. */
+.hero :global(.zari-text) {
+  text-shadow: none;
+}
+
+/* Cinema without the canvas (low tier, or while it loads): the scene's
+   fallback frame, rendered from the same shaders. */
+:global(html[data-mode='cinema']:not([data-canvas])) .hero {
+  background: var(--silk-maroon) url('/fallback/hero-landscape.avif') center bottom / cover
+    no-repeat;
+}
+
+@media (orientation: portrait) {
+  :global(html[data-mode='cinema']:not([data-canvas])) .hero {
+    background-image: url('/fallback/hero-portrait.avif');
+  }
+}
+
+:global(html[data-mode='cinema']:not([data-canvas])) .hero > [data-bands] {
+  display: none;
+}

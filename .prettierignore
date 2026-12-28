@@ -9,3 +9,4 @@ public
 docs/review
 CONTENT_TODO.md
 src/styles/tokens.ts
+public/gpu-benchmarks/

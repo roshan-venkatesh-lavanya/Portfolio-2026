@@ -11,8 +11,10 @@ export function Prologue() {
       className={styles.prologue}
       headerSlot={<Loom className={styles.loom} />}
     >
-      <p className={`${styles.line} zari-text`}>I weave with code.</p>
-      <p className={styles.nesavu}>
+      <p className={`${styles.line} zari-text`} data-l="line">
+        I weave with code.
+      </p>
+      <p className={styles.nesavu} data-l="nesavu">
         Nesavu (<span lang="ta">நெசவு</span>): weaving, in Tamil
       </p>
       {/* First-viewport lockup for the cinematic prologue; hidden in Quick View, where the hero follows directly. */}

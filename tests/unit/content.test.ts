@@ -10,7 +10,10 @@ import { crossings, threads } from '@/content/skills';
 import { todos } from '@/content/todos';
 import { placeholderUsage, renderContentTodo } from '@/src/lib/content-todo';
 
-const sourceFiles = globSync('{app,content,src,public}/**/*.{ts,tsx,mdx,css,txt,json,svg}');
+// public/gpu-benchmarks is detect-gpu's data, copied at build time; its long digit runs are scores.
+const sourceFiles = globSync('{app,content,src,public}/**/*.{ts,tsx,mdx,css,txt,json,svg}', {
+  exclude: (f) => f.includes('gpu-benchmarks'),
+});
 
 describe('content model', () => {
   it('uses only placeholders that exist in the registry', () => {

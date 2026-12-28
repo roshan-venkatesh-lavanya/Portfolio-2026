@@ -1,0 +1,11 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.root[data-running] {
+  visibility: visible;
+}

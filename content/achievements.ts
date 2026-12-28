@@ -7,7 +7,7 @@ export interface Achievement {
   detail?: Rich;
 }
 
-// Descriptions marked "résumé" come from Roshan's full-time résumé, added at his request.
+// Descriptions marked "résumé" come from Roshan's full-time résumé, added at Roshan's request.
 export const achievements: Achievement[] = [
   {
     id: 'ethereum',

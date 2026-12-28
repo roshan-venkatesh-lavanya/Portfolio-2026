@@ -6,11 +6,12 @@ The build follows the requirements document "Taana-Baana portfolio: build requir
 
 ## Status
 
-| Phase                      | State                       |
-| -------------------------- | --------------------------- |
-| 0 Setup                    | Done                        |
-| 1 Quick View               | Done                        |
-| 2 Design system and motifs | Next, ends at a review gate |
+| Phase                             | State              |
+| --------------------------------- | ------------------ |
+| 0 Setup                           | Done               |
+| 1 Quick View                      | Done               |
+| 2 Design system and motifs        | Done               |
+| 3 Vertical slice (Scenes 0 and 1) | At its review gate |
 
 ## Setup
 
@@ -24,20 +25,23 @@ pnpm dev
 
 ## Scripts
 
-| Script                              | What it does                                                          |
-| ----------------------------------- | --------------------------------------------------------------------- |
-| `pnpm dev`                          | Development server                                                    |
-| `pnpm build` / `pnpm start`         | Production build and server                                           |
-| `pnpm lint`                         | ESLint and Stylelint                                                  |
-| `pnpm format` / `pnpm format:check` | Prettier                                                              |
-| `pnpm typecheck`                    | TypeScript, strict                                                    |
-| `pnpm test`                         | Vitest unit tests: tokens, contrast, content, motif geometry          |
-| `pnpm test:e2e`                     | Playwright: no-JS completeness, axe, routes. Needs `pnpm build` first |
-| `pnpm lhci`                         | Lighthouse CI on the home page, a case study and the colophon         |
-| `pnpm budget`                       | Initial JavaScript and font budgets against the build                 |
-| `pnpm tokens`                       | Regenerates `src/styles/tokens.ts` from `src/styles/tokens.css`       |
-| `pnpm content:todo`                 | Regenerates `CONTENT_TODO.md` from `content/todos.ts`                 |
-| `pnpm icons`                        | Regenerates the favicon and maanga bullet from the motif geometry     |
+| Script                              | What it does                                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                          | Development server                                                                                     |
+| `pnpm build` / `pnpm start`         | Production build and server                                                                            |
+| `pnpm lint`                         | ESLint and Stylelint                                                                                   |
+| `pnpm format` / `pnpm format:check` | Prettier                                                                                               |
+| `pnpm typecheck`                    | TypeScript, strict                                                                                     |
+| `pnpm test`                         | Vitest unit tests: tokens, contrast, content, motif geometry                                           |
+| `pnpm test:e2e`                     | Playwright: no-JS completeness, axe, routes. Needs `pnpm build` first                                  |
+| `pnpm lhci`                         | Lighthouse CI on the home page, a case study and the colophon                                          |
+| `pnpm budget`                       | Initial JavaScript and font budgets against the build                                                  |
+| `pnpm tokens`                       | Regenerates `src/styles/tokens.ts` from `src/styles/tokens.css`                                        |
+| `pnpm content:todo`                 | Regenerates `CONTENT_TODO.md` from `content/todos.ts`                                                  |
+| `pnpm icons`                        | Regenerates the favicon and maanga bullet from the motif geometry                                      |
+| `pnpm fallback`                     | Renders the WebGL fallback frames to `public/fallback/` (needs a running server; `BASE=` sets its URL) |
+
+`pnpm dev` and `pnpm build` first copy the GPU benchmark tables from `detect-gpu` to `public/gpu-benchmarks/` (gitignored), so tier detection never calls a third-party host.
 
 In the cloud sandbox, point Playwright and Lighthouse at the preinstalled browser:
 
@@ -91,9 +95,28 @@ BASE=http://localhost:3000 OUT=/tmp/frames node --experimental-strip-types scrip
 
 `src/styles/tokens.css` is the single source of colour, type, spacing and motion. Run `pnpm tokens` after editing it; shaders import the generated `src/styles/tokens.ts`.
 
+## Cinema and Quick View
+
+The home page has two modes, set on `<html data-mode>` by a small inline script before first paint:
+
+- **Quick View** (`quick`): all content, no WebGL, no pinning. It is also what visitors get without JavaScript.
+- **Cinema** (`cinema`): Lenis smooth scroll, GSAP ScrollTrigger pins and one React Three Fiber canvas behind the text (`aria-hidden`).
+
+The script picks Quick View automatically under reduced motion, Save-Data, 2 GB of memory or less, a software renderer, or a cached low GPU tier. The "Skip the cinema" button switches mode in place and remembers the choice in `localStorage`. Reduced motion in cinema keeps the canvas but drops pins and shows each scene at its settled frame. A low GPU tier shows the rendered fallback frames instead of the canvas.
+
+Query parameters for testing:
+
+| Parameter                      | Effect                                                                 |
+| ------------------------------ | ---------------------------------------------------------------------- |
+| `?view=cinema` / `?view=quick` | Forces a mode for this visit                                           |
+| `?tier=high` / `mid` / `low`   | Forces a GPU tier and turns off the automatic downgrade                |
+| `?fps`                         | Shows a frame-rate meter: current and lowest fps, pixel ratio and tier |
+
+To check performance on a phone, open `/?view=cinema&fps` and scroll through the prologue and hero.
+
 ## Camera paths
 
-Camera paths arrive with the scroll engine in Phase 3. Each scene will keep its path in `src/scenes/<id>/camera.json`, authored in Theatre.js Studio during development and sampled by scroll progress in production. This section will document the authoring workflow then.
+Each scene keeps its camera in `src/scenes/<id>/camera.json`: keyframes of position, look-at target and progress `t`, with separate `desktop` and `portrait` sets. `src/canvas/cameraPath.ts` moves in a straight line between keys, easing in and out of each one. To tune a shot, edit the keys, run `pnpm dev` and open `/?view=cinema&tier=high`. Theatre.js Studio is not used (DECISIONS.md, item 66).
 
 ## Deploying
 

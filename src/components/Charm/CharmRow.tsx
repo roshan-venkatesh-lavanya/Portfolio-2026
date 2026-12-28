@@ -3,9 +3,12 @@ import { Charm } from './Charm';
 import styles from './Charm.module.css';
 
 /** The row of personal charms: tiny gold details, each with a note on hover, focus or tap. */
-export function CharmRow({ className }: { className?: string }) {
+export function CharmRow({
+  className,
+  ...rest
+}: { className?: string } & React.HTMLAttributes<HTMLDivElement> & { 'data-reveal'?: boolean }) {
   return (
-    <div className={`${styles.row} ${className ?? ''}`}>
+    <div className={`${styles.row} ${className ?? ''}`} {...rest}>
       <p className={styles.label} id="beyond-work">
         Beyond work
       </p>

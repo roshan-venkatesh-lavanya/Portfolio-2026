@@ -24,3 +24,6 @@ blob-report/
 
 # reference images are mood references only and must never be committed
 references/
+
+# generated from detect-gpu at dev/build time
+public/gpu-benchmarks/

@@ -3,6 +3,7 @@
   top: 0;
   z-index: var(--z-nav);
   height: var(--nav-h);
+  transition: translate var(--dur-fade) var(--ease-out);
   color: var(--ivory);
   background: color-mix(in srgb, var(--ground-kajal) 94%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--zari-gold) 35%, transparent);
@@ -171,5 +172,22 @@
 
   .mobile {
     display: none;
+  }
+}
+
+/* Hides on scroll down and returns on scroll up (data-hidden, set by
+   SiteMotion). Always visible while it holds keyboard focus or the menu is open. */
+.bar[data-hidden] {
+  translate: 0 -100%;
+}
+
+.bar[data-hidden]:focus-within,
+.bar[data-hidden]:has(details[open]) {
+  translate: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
   }
 }

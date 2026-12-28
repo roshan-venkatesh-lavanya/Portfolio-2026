@@ -32,7 +32,7 @@ function Card({
 }) {
   const bits = [...WORD].map((ch) => ch.charCodeAt(0).toString(2).padStart(8, '0'));
   return (
-    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
+    <g transform={`translate(${x} ${y}) rotate(${rot})`} data-l={front ? 'front' : 'card'}>
       <rect x="-40" y="-26" width="80" height="52" rx="2" fill="var(--ivory)" />
       <circle cx="-34" cy="0" r="2.4" fill="var(--ground-kajal)" />
       <circle cx="34" cy="0" r="2.4" fill="var(--ground-kajal)" />
@@ -47,6 +47,7 @@ function Card({
                   width="4.6"
                   height="3.4"
                   fill="var(--ground-kajal)"
+                  data-l="hole"
                 />
               ) : null,
             ),
@@ -81,6 +82,7 @@ export function Loom({ className, title = true }: { className?: string; title?: 
   return (
     <svg
       className={className}
+      data-loom
       viewBox={`0 0 ${W} ${H}`}
       preserveAspectRatio="xMidYMid slice"
       focusable="false"
@@ -159,6 +161,10 @@ export function Loom({ className, title = true }: { className?: string; title?: 
             fill={`url(#${id}z) var(--zari-gold)`}
           />
         </pattern>
+        {/* Cinema reveals the woven border behind the shuttle by growing this rect. */}
+        <clipPath id={`${id}r`} clipPathUnits="userSpaceOnUse">
+          <rect x="0" y="0" width={W} height={H} data-l="reveal" />
+        </clipPath>
       </defs>
 
       {/* Loom frame: two posts and the breast beam, in jute-brown wood */}
@@ -175,12 +181,14 @@ export function Loom({ className, title = true }: { className?: string; title?: 
         stroke="var(--zari-antique)"
         strokeWidth="1.5"
       />
-      {cards.map((c, i) => (
-        <Card key={i} {...c} front={i === 4} />
-      ))}
+      <g data-l="chain">
+        {cards.map((c, i) => (
+          <Card key={i} {...c} front={i === 4} />
+        ))}
+      </g>
 
       {/* Harness cords from the jacquard down to the heddles */}
-      <g stroke="var(--ivory)" strokeWidth="0.7" opacity="0.32">
+      <g stroke="var(--ivory)" strokeWidth="0.7" opacity="0.32" data-l="cords">
         {warps
           .filter((_, i) => i % 3 === 0)
           .map((x, i) => (
@@ -213,12 +221,16 @@ export function Loom({ className, title = true }: { className?: string; title?: 
       </g>
 
       {/* The shuttle mid-pass, trailing its zari weft through the shed */}
-      <path
-        d={`M${WARP_X0} 262 L760 262`}
+      <line
+        x1={WARP_X0}
+        y1="262"
+        x2="760"
+        y2="262"
         stroke={`url(#${id}z) var(--zari-gold)`}
         strokeWidth="2.2"
+        data-l="weft"
       />
-      <g transform="translate(760 262)">
+      <g transform="translate(760 262)" data-l="shuttle">
         <path
           d="M0 0 C 24 -13, 112 -13, 140 0 C 112 13, 24 13, 0 0 Z"
           fill="var(--jute)"
@@ -240,7 +252,11 @@ export function Loom({ className, title = true }: { className?: string; title?: 
         <rect x={WARP_X0} y={clothTop + 4} width={W - WARP_X0 * 2} height="2" />
         <rect x={WARP_X0} y={motifTop + CELL_H * 9 + 6} width={W - WARP_X0 * 2} height="2" />
         <rect x={WARP_X0} y={motifTop + CELL_H * 9 + 11} width={W - WARP_X0 * 2} height="1" />
-        <path d={floatsPath(band, CELL_W, CELL_H, WARP_X0, motifTop)} />
+        <path
+          d={floatsPath(band, CELL_W, CELL_H, WARP_X0, motifTop)}
+          clipPath={`url(#${id}r)`}
+          data-l="floats"
+        />
       </g>
       <rect x={WARP_X0} y={H - 30} width={W - WARP_X0 * 2} height="30" fill={`url(#${id}k)`} />
       <rect

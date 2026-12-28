@@ -40,7 +40,10 @@ export function Section({
   const headingId = `${scene}-title`;
   const edge = sceneBands[scene];
   const bands = edge ? (
-    <div className={edge.position === 'top' ? styles.bandsTop : styles.bandsBottom}>
+    <div
+      className={edge.position === 'top' ? styles.bandsTop : styles.bandsBottom}
+      data-bands={edge.position}
+    >
       {edge.bands.map((b, i) => (
         <BorderBand key={i} {...b} />
       ))}

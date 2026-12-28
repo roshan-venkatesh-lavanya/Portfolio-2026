@@ -12,6 +12,13 @@ export default defineConfig([
     },
   },
   {
+    // React Three Fiber mutates three.js objects and uniforms inside useFrame,
+    // outside React's render, by design; the compiler's immutability rule
+    // cannot see that boundary.
+    files: ['src/canvas/**', 'src/scenes/**'],
+    rules: { 'react-hooks/immutability': 'off' },
+  },
+  {
     files: ['scripts/**', 'tests/**', '*.config.*'],
     rules: { 'no-console': 'off' },
   },

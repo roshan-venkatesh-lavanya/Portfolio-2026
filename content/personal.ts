@@ -1,7 +1,7 @@
 /**
- * Beyond work: Roshan's own list of things he loves, in his own words, one
- * charm each. Every line restates what he said; nothing here is invented.
- * Copy pending his review (DECISIONS.md, item 63).
+ * Beyond work: things Roshan loves, in Roshan's own words, one
+ * charm each. Every line restates what Roshan said; nothing here is invented.
+ * Copy pending Roshan's review (DECISIONS.md, item 63).
  */
 export type CharmId =
   'painting' | 'palette' | 'coffee' | 'travel' | 'architecture' | 'fashion' | 'dog';

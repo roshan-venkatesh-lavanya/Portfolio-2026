@@ -177,3 +177,9 @@ main {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Cinema: DOM content scrolls above the fixed canvas. */
+html[data-mode='cinema'] main {
+  position: relative;
+  z-index: var(--z-content);
+}

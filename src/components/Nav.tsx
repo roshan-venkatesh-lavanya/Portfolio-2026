@@ -30,7 +30,7 @@ export function ResumeButton({ className }: { className?: string }) {
 
 export function Nav() {
   return (
-    <header className={styles.bar}>
+    <header className={styles.bar} data-nav>
       <div className={styles.inner}>
         <Link href="/" className={styles.home} aria-label={`${identity.name}, home`}>
           <Emblem />

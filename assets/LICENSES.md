@@ -38,6 +38,21 @@ All motifs are original drawings made for this site, inspired by the textile tra
 | Style-frame textures                    | `app/design/frames/textures.tsx`                        | Review only; Patola, ikat, Madras, leheriya, bandhani, jamdani and jute in code |
 | Placeholder textile headers             | `src/components/TextileHeader.module.css`               | CSS gradients; replaced by fallback frames in Phases 3–5                        |
 
+### Cinema (Phase 3)
+
+| Asset                                        | File                                     | Notes                                                                         |
+| -------------------------------------------- | ---------------------------------------- | ----------------------------------------------------------------------------- |
+| Shaders: silk, zari, loom weave, thread pull | `src/shaders/`, `src/scenes/*/Scene.tsx` | Written for this site; noise, Kajiya-Kay highlight and thread profile in code |
+| Saree mask (butis, annapakshi butta, border) | `src/scenes/hero/sareeTexture.ts`        | Painted to a canvas at runtime from the motif geometry; no texture files      |
+| Fallback frames (4 AVIF)                     | `public/fallback/`                       | Rendered from these shaders by `scripts/fallback-frames.ts`                   |
+| Camera paths                                 | `src/scenes/*/camera.json`               | Hand-authored keys                                                            |
+
+## Third-party runtime data
+
+| Asset                | Source                                                         | Licence |
+| -------------------- | -------------------------------------------------------------- | ------- |
+| GPU benchmark tables | `detect-gpu` 5.0.70, copied to `/gpu-benchmarks` at build time | MIT     |
+
 ## Photography and media
 
 None yet. Portraits and project media are listed in CONTENT_TODO.md.

@@ -12,15 +12,17 @@ import { Lab } from '@/src/components/sections/Lab';
 import { Prologue } from '@/src/components/sections/Prologue';
 import { Skills } from '@/src/components/sections/Skills';
 import { PersonJsonLd } from '@/src/components/PersonJsonLd';
+import { Cinema } from '@/src/motion/Cinema';
 
 /**
  * Home. The server always renders Quick View markup: the complete, static,
- * accessible site. The cinematic enhancer (Phase 3) upgrades it on the client.
+ * accessible site. <Cinema /> upgrades it on the client in cinema mode.
  */
 export default function Home() {
   return (
     <PageShell skipToWork>
       <ProgressThread />
+      <Cinema />
       <main id="main" tabIndex={-1}>
         <Prologue />
         <Hero />

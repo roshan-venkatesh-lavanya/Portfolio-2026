@@ -1,3 +1,4 @@
+import { SiteMotion } from '@/src/motion/SiteMotion';
 import { Nav } from './Nav';
 import { SiteFooter } from './SiteFooter';
 
@@ -26,6 +27,7 @@ export function PageShell({
       <Nav />
       {children}
       <SiteFooter />
+      <SiteMotion />
     </>
   );
 }
